@@ -273,6 +273,15 @@ publishing it.
 - In composition, authenticated identity is available through
   `request.auth.claims.*` and `request.auth.username`. Reading identity-specific
   request fields makes the response private and excludes it from shared caches.
+- In a Trigger action, identity is the request's `auth` object: `ctx.request.auth`
+  in JavaScript (Sessel exposes the same request as `Context.request`). The
+  Trigger reference doesn't list its fields, and its shape differs from the
+  `request.auth` lookup that AuthorizationRule fields document. On a Google OIDC
+  session, a JavaScript action saw `auth.sub` empty and the subject at
+  `auth.claims.sub`; Sessel likely matches but wasn't tested. Use that subject as
+  the stable owner key, never an email or display name. Treat a request with no
+  subject as signed out (fail closed), and confirm which field the target host
+  fills before relying on it.
 
 ### Use the correct request phase
 
@@ -318,6 +327,7 @@ the live remote content first and restore that snapshot rather than a local seed
 | Using `:username` for any authenticated user | Use `users` and review conflict-resolution specificity when migrating |
 | Using `{{ ... }}` in an authorization field | Use `${request...}` lookups |
 | Expecting a Trigger to inspect the response | Use a Processor for post-processing |
+| Using `auth.sub`, an email or a name as a Trigger's owner key | Use `auth.claims.sub` (`ctx.request.auth.claims.sub` in JavaScript); fail closed when it's missing |
 | Mutating `ctx.response` in a JavaScript Processor | Throw an `HTTPResponse` to replace the response |
 | Trusting an unvalidated public write path | Add a closed `ShapeConstraint` with explicit element and attribute permits |
 | Hand-rolling composite uniqueness | Give participating properties the same non-`true` `unique` group name |
