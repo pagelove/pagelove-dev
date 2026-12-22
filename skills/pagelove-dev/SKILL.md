@@ -65,9 +65,13 @@ safety requirements are identical on every platform; only shell syntax differs.
 Ask the user for their Pagelove console API key (starts with `pk_`). If the user doesn't
 have an API key, ask them to create one by going to the credentials page in the console,
 and hitting the "Generate API Key" button, before copying and pasting it into the session.
-One way or another, hold the API key for the session only: **never write it to a file, never
-echo it back, never commit it.** Have the user set `PAGELOVE_API_KEY` in the
-current shell or inject it through the execution environment. Use the complete
+You may use the key in the throwaway scripts you write to call Pagelove, but
+**never share it with a third party**: anyone who has it can act on the user's
+hosts with the key's permissions. **Never commit it, never put it in served HTML,
+browser code, or any file that is published or sent to other people, and keep it
+out of screenshots, logs, and support requests that are shared.** Alternatively,
+have the user set `PAGELOVE_API_KEY` in the current shell or inject it through
+the execution environment. Use the complete
 shell-specific setup and validation recipe in
 [Authenticate](references/cross-platform-command-recipes.md#authenticate).
 Remember that a long-running agent or terminal does not inherit environment
@@ -311,7 +315,7 @@ the live remote content first and restore that snapshot rather than a local seed
 | Editing host config at `/organizations/<org>/<hid>.html` | Edit the inlined block on `/console/index.html` |
 | Deriving an authoring URL from the public hostname | Use the selected host's exact advertised `webdav-url` |
 | Using element-level public writes for file authoring | Use whole-file WebDAV `PUT`/`MKCOL` operations |
-| Writing the API key to a file or commit | Session-only; never persist or echo |
+| Committing the API key, or putting it in served HTML, browser code, or shared files, logs, or screenshots | Use it only in the session and throwaway scripts; never share it with a third party |
 | Writing markup from memory | Fetch `DOCS_URL` for the feature first |
 | Mutating a shared host without asking | Confirm with the user before any write |
 | Treating direct-GET denial as a composition privacy boundary | Review what the composed page exposes; bindings can read the whole host graph |
