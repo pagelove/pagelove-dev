@@ -63,10 +63,15 @@ if (-not ($CurlHelp -match '--fail-with-body')) {
 
 ## Authenticate
 
-Keep the API key in the current process only. Never place the literal key in a
-script, repository file, shell profile, transcript, or diagnostic output. Pass
-it to curl only through the expanded header variable shown below. Long-running
-terminals and agents do not inherit environment changes made after they start.
+The user may paste the API key into the conversation, and the agent may use it
+in the throwaway scripts it writes to call Pagelove. The key must never be
+shared with a third party: anyone who has it can act on the user's hosts with
+the key's permissions. Never commit it to a repository, never put it in served
+HTML, browser code, or any file that is published or sent to other people, and
+keep it out of screenshots, logs, diagnostic output, and support requests that
+are shared. The recipes below pass it to curl through the expanded header
+variable. Long-running terminals and agents do not inherit environment changes
+made after they start.
 
 ### macOS and Linux
 
